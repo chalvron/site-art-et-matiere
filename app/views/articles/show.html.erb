@@ -1,0 +1,111 @@
+<%# HTML correspondiente a la vista de un artículo (show) %>
+<%# HTML ultima actualizacion 25May25 %>
+
+<%# Barra de navegacion general %>
+<%= render "shared/navbar" %>
+
+
+<%# Contenedor general %>
+<div class="articles-show-container">
+
+  <%= render 'shared/header' %>
+
+  <%# Sección de navegación de categorías %>
+  <div class="main-card-buttons">
+    <%= link_to "Verre", category_articles_path("verre") %>
+    <%= link_to '• Carton', category_articles_path('carton') %>
+    <%= link_to '• Papier de soie', category_articles_path('papier_de_soie') %>
+    <%= link_to '• Papier mâché', category_articles_path('papier_mache') %>
+    <%= link_to '• Fils', category_articles_path('fils') %>
+  </div>
+
+  <div class="articles-show-title">
+
+    <% if current_user&.admin? %>
+      <div class="articles-show-title-card-B">
+        <%= link_to 'Retour à la liste', articles_path, class: 'btn btn-secondary' %>
+      </div>
+    <% end %>
+
+  </div>
+
+  <div class="articles-show-content">
+    <span class="card-A">
+      <div class="articles-show-image">
+        <%= image_tag @article.image_url if @article.image_url.present? %>
+      </div>
+    </span>
+
+    <span class="card-B">
+      <div class="articles-show-details">
+        <div class="articles-show-descript">
+          <h2><strong></strong> <%= @article.name %></h2>
+          <p><strong></strong> <%= @article.description %></p>
+          <p><strong>€</strong> <%= @article.price %></p>
+        </div>
+
+          <div class="articles-show-actions">
+            <% if current_user&.admin? %>
+              <%= link_to 'Éditer', edit_article_path(@article), class: 'btn btn-warning' %>
+              <%= button_to 'Supprimer', article_path(@article), method: :delete, data: { confirm: 'Êtes-vous sûr de vouloir supprimer cet article ?' }, class: 'btn btn-danger' %>
+            <% end %>
+            <%= form_with url: cart_items_path, method: :post, class: 'add-to-cart-form' do |f| %>
+              <%= hidden_field_tag :article_id, @article.id %>
+              <%= f.submit 'Ajouter au panier',
+                    class: 'button-ajouter-au-panier',
+                    id: "add-to-cart-button-#{@article.id}" %>
+            <% end %>
+          </div>
+
+      </div>
+
+    </span>
+
+  </div>
+
+  <%# Business cards %>
+  <%= render 'shared/business_cards' %>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const forms = document.querySelectorAll('.add-to-cart-form');
+
+  forms.forEach(form => {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const button = this.querySelector('input[type="submit"]');
+
+      // Guardar estado original
+      const originalText = button.value;
+      const originalClass = button.className;
+
+      // Cambiar apariencia del botón
+      button.value = 'Ajouté';
+      button.className = originalClass + ' ajoute';
+      button.disabled = true;
+
+      // Enviar formulario con AJAX
+      fetch(this.action, {
+        method: this.method,
+        body: new FormData(this),
+        headers: {
+          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+        }
+      })
+      .then(response => {
+        if (!response.ok) throw new Error('Error en la solicitud');
+        // Opcional: Actualizar el carrito aquí si es necesario
+      })
+      .catch(error => {
+        // Revertir cambios en caso de error
+        button.value = originalText;
+        button.className = originalClass;
+        button.disabled = false;
+        alert('Error al agregar al carrito');
+      });
+    });
+  });
+});
+</script>

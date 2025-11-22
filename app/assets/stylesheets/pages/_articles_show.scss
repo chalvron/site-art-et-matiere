@@ -1,0 +1,250 @@
+// SCSS correspondiente a articles show responsive
+
+.articles-show-container {
+  background-color: white;
+
+  .articles-show-title {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    margin: 40px;
+    margin-bottom: 20px;
+  }
+
+  .articles-show-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    gap: 20px;
+
+    .card-A {
+      height: 100%;
+      width: 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .articles-show-image {
+        box-shadow: 4px 8px 16px 8px rgba(0, 0, 0, 0.1);
+        padding: 16px;
+
+        img {
+          max-width: 50vh;
+          height: auto;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+
+    .card-B {
+      margin: 0;
+      height: 71vh;
+      width: 55%;
+
+      .articles-show-details {
+        box-shadow: 4px 8px 16px 8px rgba(0, 0, 0, 0.1);
+        height: 100%;
+        width: 100%;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+
+        .articles-show-descript {
+          h2 {
+            margin: 0 8px;
+            color: #e8997c;
+            font-family: "Dancing Script", serif;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 4vw;
+          }
+
+          p {
+            margin: 8px;
+            color: black;
+            font-family: "Dancing Script", serif;
+            font-size: 18px;
+            text-decoration: none;
+
+            strong {
+              color: black;
+            }
+          }
+        }
+
+        .articles-show-actions {
+          display: flex;
+          gap: 10px;
+          margin-top: auto;
+
+          .btn {
+            font-size: 16px;
+            padding: 8px 16px;
+          }
+
+          // ESTILOS PARA EL BOTÓN DE AÑADIR AL CARRITO
+          .add-to-cart-form {
+            .button-ajouter-au-panier {
+              background-color: #e8997c;
+              color: white;
+              border: none;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              font-size: 16px;
+              padding: 8px 16px;
+              font-family: "Dancing Script", serif;
+              border-radius: 4px;
+              position: relative;
+              overflow: hidden;
+
+              &:hover {
+                background-color: #d88a6b;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+              }
+
+              &:active {
+                transform: translateY(0);
+              }
+
+              // ESTILO CUANDO ESTÁ EN ESTADO "AJOUTÉ"
+              &.ajoute {
+                background-color: #4CAF50 !important;
+                cursor: default;
+                animation: pulse 0.5s;
+
+                &:hover {
+                  background-color: #4CAF50 !important;
+                  transform: none;
+                  box-shadow: none;
+                }
+
+                &::after {
+                  content: "✓";
+                  margin-left: 8px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animación para el efecto de confirmación
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.supprimer-btn {
+  font-size: 14px;
+  padding: 6px 12px;
+  background-color: #e05d5d;
+  border: none;
+  color: white;
+  font-family: "Dancing Script", serif;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: #cc4949;
+  }
+}
+
+// Responsive adjustments
+
+@media screen and (max-width: 1024px) {
+  .articles-show-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+
+    .card-A, .card-B {
+      width: 75%;
+      height: auto;
+    }
+
+    .card-A .articles-show-image img {
+      max-width: 60vw;
+    }
+
+    .card-B .articles-show-details {
+      height: auto;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .articles-show-title {
+    justify-content: center;
+    margin: 20px;
+  }
+
+  .articles-show-content {
+    gap: 15px;
+    padding: 12px;
+
+    .card-A, .card-B {
+      width: 90%;
+    }
+
+    .card-A .articles-show-image img {
+      max-width: 80vw;
+    }
+
+    .card-B .articles-show-details {
+      padding: 12px;
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .articles-show-title {
+    justify-content: center;
+    margin: 16px;
+  }
+
+  .articles-show-content {
+    gap: 12px;
+    padding: 10px;
+
+    .card-A, .card-B {
+      width: 100%;
+    }
+
+    .card-A .articles-show-image img {
+      max-width: 90vw;
+    }
+
+    .card-B .articles-show-details {
+      padding: 10px;
+
+      p {
+        font-size: 16px;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 6px 12px;
+      }
+
+      .articles-show-actions {
+        flex-direction: column;
+
+        .add-to-cart-form {
+          width: 100%;
+
+          .button-ajouter-au-panier {
+            width: 100%;
+            padding: 10px;
+          }
+        }
+      }
+    }
+  }
+}

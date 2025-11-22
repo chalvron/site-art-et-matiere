@@ -1,0 +1,45 @@
+// SCSS correspondiente al header
+
+.header {
+  background-color: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+
+  .header-card-left {
+    margin: 0 8px;
+
+    img {
+      height: 100px;
+
+      object-fit: cover;
+
+    }
+  }
+
+  .header-card-right {
+    a {
+      text-decoration: none;
+
+      h1 {
+        color: #9a5f45;
+        font-size: 48px;
+        font-family: "Dancing Script", serif; // Aplicando la nueva fuente
+        font-weight: 600;
+      }
+
+      h2 {
+        color: #e8997c;
+        font-size: 24px;
+        font-family: "Dancing Script", serif; // Aplicando la nueva fuente
+        font-weight: 600;
+      }
+
+    }
+
+
+  }
+
+
+}

@@ -1,0 +1,38 @@
+// Graphical variables
+@import "config/fonts";
+@import "config/colors";
+@import "config/bootstrap_variables";
+
+// External libraries
+@import "bootstrap";
+@import "font-awesome";
+
+// Your CSS partials
+@import "components/index";
+@import "pages/index";
+@import "pages/presentation";
+
+// articles
+@import "pages/articles";
+@import "pages/articles_index";
+@import "pages/articles_new";
+@import "pages/articles_edit";
+@import "pages/articles_show";
+@import "pages/articles_category_show";
+
+// users
+@import "pages/users_show";
+@import "pages/users_edit";
+
+// admin
+@import "pages/admin_dashboard";
+@import "pages/admin_users";
+
+// Basket
+@import "pages/cart_show";
+
+
+// background-color: #9a5f45;
+// background-color: #f3d2c3;
+// text color: #e6b7a3;
+// text color: #e8997c;

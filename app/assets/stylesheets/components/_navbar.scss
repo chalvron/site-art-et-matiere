@@ -1,0 +1,137 @@
+// SCSS correspondiente a la Navbar ultima actualizacion 22Jul25
+
+.navbar {
+  height: 9vh;
+  width: 100%;
+  background-color: #9a5f45;
+  color: #e6b7a3;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+
+  .navbar-left-card {
+    display: flex;
+    align-items: center;
+
+    h2 {
+      font-size: 16px;
+      margin: 0 8px;
+    }
+
+    a {
+      font-size: 24px;
+      font-family: "Dancing Script", serif;
+      font-weight: 600;
+      color: #e8997c;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  }
+
+  .navbar-right-card {
+    display: flex;
+    align-items: center;
+    margin: 0 8px;
+
+    a {
+      margin: 0 8px;
+      color: #e8997c;
+      font-family: "Amatic SC", Sans-serif;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .cart-link {
+      margin: 0 8px;
+      color: #e8997c;
+      font-family: "Amatic SC", Sans-serif;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+
+      i {
+        transition: transform 0.2s ease;
+      }
+
+      &:hover i {
+        transform: scale(1.2);
+      }
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MEDIA QUERIES: Adaptación responsive
+────────────────────────────────────────────────────────────── */
+
+@media screen and (max-width: 1024px) {
+  .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 8px 12px;
+
+    .navbar-left-card {
+      justify-content: center;
+      margin-bottom: 8px;
+
+      a {
+        font-size: 20px;
+        margin: 0 6px;
+      }
+    }
+
+    .navbar-right-card {
+      justify-content: center;
+      flex-wrap: wrap;
+
+      a,
+      .cart-link {
+        font-size: 16px;
+        margin: 4px 6px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    .navbar-left-card a {
+      font-size: 18px;
+    }
+
+    .navbar-right-card {
+      a,
+      .cart-link {
+        font-size: 15px;
+        margin: 3px 4px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .navbar {
+    .navbar-left-card {
+      flex-direction: column;
+      a {
+        display: block;
+        margin: 4px 0;
+        font-size: 16px;
+      }
+    }
+
+    .navbar-right-card {
+      flex-direction: column;
+      a,
+      .cart-link {
+        font-size: 14px;
+        margin: 4px 0;
+      }
+    }
+  }
+}

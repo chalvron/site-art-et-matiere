@@ -1,0 +1,180 @@
+.articles-index-container {
+  background-color: white;
+  padding: 8px;
+
+  .articles-index-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .articles-index-title-card-A {
+      color: #9a5f45;
+      font-size: 48px;
+      font-family: "Dancing Script", serif;
+      font-weight: 600;
+    }
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      tr {
+        th {
+          padding: 12px;
+          text-align: left;
+          background-color: #f8f9fa;
+          border-bottom: 2px solid #dee2e6;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        td {
+          padding: 12px;
+          border-bottom: 1px solid #dee2e6;
+
+          img {
+            max-width: 100px;
+            height: auto;
+          }
+        }
+
+        &:hover {
+          background-color: #f1f1f1;
+        }
+
+        td {
+          .btn {
+            margin: 4px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+
+  &.btn-primary {
+    background-color: #9a5f45;
+    color: white;
+
+    &:hover {
+      background-color: darken(#9a5f45, 10%);
+    }
+  }
+
+  &.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+
+    &:hover {
+      background-color: darken(#6c757d, 10%);
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .articles-index-container {
+    padding: 16px;
+
+    .articles-index-title .articles-index-title-card-A {
+      font-size: 56px;
+    }
+
+    .table thead tr th {
+      padding: 16px;
+    }
+
+    .table tbody tr td {
+      padding: 16px;
+    }
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .articles-index-container {
+    padding: 12px;
+
+    .articles-index-title .articles-index-title-card-A {
+      font-size: 44px;
+    }
+
+    .table thead tr th {
+      padding: 12px;
+    }
+
+    .table tbody tr td {
+      padding: 12px;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .articles-index-container {
+    padding: 8px;
+
+    .articles-index-title {
+      padding: 8px 0;
+      margin: 8px 0;
+
+      .articles-index-title-card-A {
+        font-size: 36px;
+      }
+    }
+
+    .table thead {
+      display: none;
+    }
+
+    .table tbody tr {
+      display: block;
+      margin-bottom: 16px;
+      border: 1px solid #dee2e6;
+
+      td {
+        display: block;
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid #dee2e6;
+
+        &:before {
+          content: attr(data-label);
+          float: left;
+          font-weight: bold;
+          text-transform: uppercase;
+        }
+
+        img {
+          max-width: 80px;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .articles-index-container {
+    padding: 4px;
+
+    .articles-index-title .articles-index-title-card-A {
+      font-size: 28px;
+    }
+
+    .table tbody tr td {
+      padding: 6px;
+
+      img {
+        max-width: 60px;
+      }
+    }
+  }
+}

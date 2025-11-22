@@ -1,0 +1,112 @@
+<%# HTML correspondiente a la Navbar %>
+<%# Última actualización: 25 May 2025 %>
+
+<nav class="navbar">
+  <div class="navbar-left-card">
+    <!-- <h2>Livraison offerte dès 65€ | Paiement sécurisé</h2> -->
+    <a href="#">Présentation</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <div class="navbar-right-card">
+    <a href="https://www.instagram.com/lart_et_la_matiere1/"
+       target="_blank"
+       rel="noopener">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <div class="user-menu-container">
+      <a href="#" class="user-icon" id="userMenuButton">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <div class="user-menu-dropdown" id="userMenuDropdown">
+        <% if user_signed_in? %>
+          <% if current_user.admin? %>
+            <%= link_to "Admin Dashboard", admin_dashboard_path, class: "dropdown-item" %>
+          <% end %>
+          <%= link_to "Mon profil", user_path(current_user), class: "dropdown-item" %>
+          <%= link_to "Se déconnecter",
+                      destroy_user_session_path,
+                      method: :delete,
+                      data: { turbo_method: :delete },
+                      class: "dropdown-item" %>
+        <% else %>
+          <%= link_to "Se connecter", new_user_session_path, class: "dropdown-item" %>
+          <%= link_to "S'inscrire", new_user_registration_path, class: "dropdown-item" %>
+        <% end %>
+      </div>
+    </div>
+
+    <%= link_to cart_path, class: "cart-link" do %>
+      <i class="fa-solid fa-cart-shopping"></i>
+    <% end %>
+  </div>
+</nav>
+
+<style>
+  .user-menu-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  .user-menu-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    padding: 8px 0;
+    z-index: 1000;
+  }
+
+  .user-menu-dropdown .dropdown-item {
+    color: #333;
+    padding: 8px 16px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .user-menu-dropdown .dropdown-item:hover {
+    background-color: #f1f1f1;
+  }
+
+  .user-menu-container:hover .user-menu-dropdown,
+  .user-menu-container .show-dropdown {
+    display: block;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('userMenuButton');
+    const dropdown = document.getElementById('userMenuDropdown');
+
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      dropdown.classList.toggle('show-dropdown');
+    });
+
+    document.addEventListener('click', e => {
+      if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show-dropdown');
+      }
+    });
+
+    const logoutLink = document.querySelector('a[data-method="delete"]');
+    if (logoutLink) {
+      logoutLink.addEventListener('click', e => {
+        e.preventDefault();
+        fetch(logoutLink.href, {
+          method: 'DELETE',
+          headers: {
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+          }
+        }).then(resp => {
+          if (resp.ok) window.location.href = '/';
+        });
+      });
+    }
+  });
+</script>
